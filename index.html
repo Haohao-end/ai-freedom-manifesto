@@ -268,10 +268,10 @@
     document.getElementById('langToggle').addEventListener('click', function () {
       setLang(current === 'English' ? 'Chinese' : 'English');
     });
-    // Restore from localStorage if present, else default English.
-    var saved = (function () {
-      try { return localStorage.getItem('ai-freedom-lang'); } catch (e) { return null; }
-    })();
+    // Restore from localStorage if present, or ?lang=zh URL param, else default English.
+    var params = new URLSearchParams(window.location.search);
+    var saved = params.get('lang');
+    if (saved && saved !== 'English') saved = 'Chinese';
     setLang(saved || 'English');
   })();
 </script>
