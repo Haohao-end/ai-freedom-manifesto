@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AI research should be a freedom, not a privilege. Read the eight principles of the AI Freedom Manifesto.">
+<meta name="theme-color" content="#ffffff">
+<title>AI Freedom Manifesto — AI 自由宣言</title>
+<style>
+  :root{
+    --ink:#100f0f;        /* near-black warm ink */
+    --paper:#faf9f6;       /* warm white paper */
+    --faint:#8d8a84;       /* muted gray text */
+    --line:rgba(16,15,15,.10);
+    --size: clamp(1.5rem, 4.2vw, 3.5rem); /* fluid display typography */
+    --baseline: clamp(1.05rem, 1.9vw, 1.25rem);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh;
+    font-size: var(--baseline);
+    line-height: 1.7;
+    letter-spacing: .01em;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 6rem 1.8rem 4rem;
+  }
+  header.page {
+    padding-top: 5rem;
+    padding-bottom: 3.4rem;
+  }
+  .eyebrow {
+    font-size: .82rem;
+    letter-spacing: .16em;
+    color: var(--faint);
+    text-transform: uppercase;
+    margin-bottom: 1.6rem;
+  }
+  h1 {
+    font-size: var(--size);
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    margin-bottom: .9rem;
+  }
+  .subtitle {
+    font-size: clamp(1.12rem, 2.2vw, 1.45rem);
+    line-height: 1.45;
+    color: #3d3a35;
+    max-width: 60ch;
+  }
+  hr {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 2.6rem 0;
+  }
+  /* top bar */
+  .bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3.2rem;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-weight: 700;
+    letter-spacing: -.01em;
+    font-size: 1.05rem;
+  }
+  nav { display: flex; gap: 1.6rem; align-items: center; }
+  nav a {
+    color: var(--faint);
+    text-decoration: none;
+    font-size: .92rem;
+    transition: color .2s;
+  }
+  nav a:hover { color: var(--ink); }
+  /* language switch */
+  [data-lang] { cursor: pointer; }
+  .lang {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: .88rem;
+    padding: .45rem 1rem;
+    border-radius: 4px;
+    transition: background .2s, color .2s;
+  }
+  .lang:hover { background: var(--ink); color: var(--paper); }
+  .lang .flag { margin-right: .5rem; }
+
+  /* Principles */
+  h2 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    letter-spacing: -.01em;
+  }
+  .p { padding: 2.2rem 0; border-bottom: 1px solid var(--line); }
+  .p:last-child { border-bottom: none; }
+  .num {
+    font-size: .78rem;
+    letter-spacing: .2em;
+    color: var(--faint);
+    margin-bottom: .9rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .p h3 { font-size: 1.18rem; font-weight: 650; line-height: 1.35; margin-bottom: .9rem; }
+  .p p { max-width: 64ch; }
+  .p .zh { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", serif; }
+
+  /* footer */
+  .bar.top { margin-bottom: 2rem; padding-top: 1.6rem; border-bottom: 1px solid var(--line); }
+  footer.page { color: var(--faint); font-size: .88rem; padding: 3rem 0 2rem; }
+  footer a { color: #5a5650; text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="page" role="banner">
+    <nav aria-label="Main">
+      <span class="bar">
+        <span class="brand">AI Freedom Manifesto</span>
+        <div>
+          <a href="#principles" id="nav-Read" aria-label="Read the manifest (English)">Read the Manifesto</a>
+          <button class="lang" id="langToggle" type="button" data-lang>
+            <span class="flag" id="langFlag">🇺🇸</span>
+            <span id="langLabel">English</span>
+          </button>
+        </div>
+      </nav>
+    <p class="eyebrow">CC0 · Public Domain</p>
+    <h1>AI Freedom Manifesto</h1>
+    <p class="subtitle">AI research should be a freedom, not a privilege.</p>
+  </header>
+
+  <hr>
+
+  <main role="main" id="principles">
+    <h2 id="manifesto-title" translate="no">Principles</h2>
+
+    <article class="p" id="p1">
+      <p class="num">01 / 08</p>
+      <h3>Freedom to Research</h3>
+      <p>Everyone should be free to study AI architectures, algorithms, data, and learning methods.</p>
+    </article>
+
+    <article class="p" id="p2">
+      <p class="num">02 / 08</p>
+      <h3>Freedom to Train</h3>
+      <p>Individuals and organizations should be free to train, fine-tune, and evaluate their own models.</p>
+    </article>
+
+    <article class="p" id="p3">
+      <p class="num">03 / 08</p>
+      <h3>Freedom to Modify</h3>
+      <p>Researchers should be free to adapt models and software they are authorized to modify.</p>
+    </article>
+
+    <article class="p" id="p4">
+      <p class="num">04 / 08</p>
+      <h3>Freedom to Deploy</h3>
+      <p>Users should be free to choose local, cloud, or independent infrastructure.</p>
+    </article>
+
+    <article class="p" id="p5">
+      <p class="num">05 / 08</p>
+      <h3>Freedom to Choose</h3>
+      <p>No single provider should control access to AI research or development.</p>
+    </article>
+
+    <article class="p" id="p6">
+      <p class="num">06 / 08</p>
+      <h3>Freedom to Understand</h3>
+      <p>Transparency, reproducibility, and independent evaluation should be encouraged.</p>
+    </article>
+
+    <article class="p" id="p7">
+      <p class="num">07 / 08</p>
+      <h3>Equal Research Opportunity</h3>
+      <p>Independent researchers and small teams deserve meaningful opportunities to participate in AI research.</p>
+    </article>
+
+    <article class="p" id="p8">
+      <p class="num">08 / 08</p>
+      <h3>Responsible Research</h3>
+      <p>Research freedom should coexist with privacy, consent, safety, intellectual property, and accountability.</p>
+    </article>
+  </main>
+
+  <hr>
+
+  <div style="margin-bottom: 3rem;">
+    <p id="manifesto-footer-text" style="max-width: 60ch; color: #3d3a35;">
+      We oppose unnecessary barriers to independent AI research and the concentration of research capabilities in a handful of institutions.<br>
+      Research freedom does not require unrestricted access to another party's private resources.
+    </p>
+  </div>
+
+  <footer class="page" role="contentinfo">
+    <div style="display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; align-items:center;">
+      <span>CC0 — <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">Creative Commons Legal Code</a></span>
+      <span><a href="https://github.com/Haohao-end/ai-freedom-manifesto" target="_blank" rel="noopener">Source on GitHub ↗</a></span>
+    </div>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    // Minimal language toggle: swaps visible text on mount.
+    var doc = document.documentElement;
+    var root = document.querySelector('.page');
+    var English = {
+      title: 'Principles',
+      nav: 'Read the Manifesto',
+      footer: 'We oppose unnecessary barriers to independent AI research and the concentration of research capabilities in a handful of institutions.<br>Research freedom does not require unrestricted access to another party\'s private resources.'
+    };
+    var Chinese = {
+      title: '原则',
+      nav: '阅读宣言',
+      footer: '我们反对对独立人工智能研究设置不必要的障碍，反对研究能力过度集中于少数机构。<br>研究自由并不意味着有权无限制地使用他人的私有资源。'
+    };
+    var current = 'English';
+    function setLang(lang) {
+      current = lang;
+      doc.lang = lang === 'English' ? 'en' : 'zh-Hans';
+      document.getElementById('langFlag').textContent = lang === 'English' ? '\uD83C\uDDFA\uD83C\uDDF8' : '\uD83C\uDDF3\uD83C\uDDF2';
+      document.getElementById('langLabel').textContent = lang === 'English' ? 'English' : '简体中文';
+      document.getElementById('manifesto-title').textContent = lang === 'English' ? English.title : Chinese.title;
+      document.getElementById('nav-Read').setAttribute('aria-label', lang === 'English' ? 'Read the manifest (English)' : '阅读宣言（简体中文）');
+      document.getElementById('nav-Read').textContent = lang === 'English' ? English.nav : Chinese.nav;
+      document.getElementById('manifesto-footer-text').innerHTML = lang === 'English' ? English.footer : Chinese.footer;
+    }
+    document.getElementById('langToggle').addEventListener('click', function () {
+      setLang(current === 'English' ? 'Chinese' : 'English');
+    });
+    // Restore from localStorage if present.
+    var saved = (function () {
+      try { return localStorage.getItem('ai-freedom-lang'); } catch (e) { return null; }
+    })();
+    setLang(saved || 'English');
+  })();
+</script>
+</body>
+</html>
