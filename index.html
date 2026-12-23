@@ -96,6 +96,7 @@
     transition: background .2s, color .2s;
   }
   .lang:hover { background: var(--ink); color: var(--paper); }
+  .lang .lang-text { margin-right: .5rem; }
   .lang .flag { margin-right: .5rem; }
 
   /* Principles */
@@ -137,9 +138,9 @@
         <span class="brand">AI Freedom Manifesto</span>
         <div>
           <a href="#principles" id="nav-Read" aria-label="Read the manifest (English)">Read the Manifesto</a>
-          <button class="lang" id="langToggle" type="button" data-lang>
+          <button class="lang" id="langToggle" type="button" data-lang aria-label="Switch language">
             <span class="flag" id="langFlag">🇺🇸</span>
-            <span id="langLabel">English</span>
+            <span class="lang-text" id="langLabel">English</span>
           </button>
         </div>
       </nav>
@@ -155,50 +156,50 @@
 
     <article class="p" id="p1">
       <p class="num">01 / 08</p>
-      <h3>Freedom to Research</h3>
-      <p>Everyone should be free to study AI architectures, algorithms, data, and learning methods.</p>
+      <h3 data-key="h1">Freedom to Research</h3>
+      <p data-key="b1">Everyone should be free to study AI architectures, algorithms, data, and learning methods.</p>
     </article>
 
     <article class="p" id="p2">
       <p class="num">02 / 08</p>
-      <h3>Freedom to Train</h3>
-      <p>Individuals and organizations should be free to train, fine-tune, and evaluate their own models.</p>
+      <h3 data-key="h2">Freedom to Train</h3>
+      <p data-key="b2">Individuals and organizations should be free to train, fine-tune, and evaluate their own models.</p>
     </article>
 
     <article class="p" id="p3">
       <p class="num">03 / 08</p>
-      <h3>Freedom to Modify</h3>
-      <p>Researchers should be free to adapt models and software they are authorized to modify.</p>
+      <h3 data-key="h3">Freedom to Modify</h3>
+      <p data-key="b3">Researchers should be free to adapt models and software they are authorized to modify.</p>
     </article>
 
     <article class="p" id="p4">
       <p class="num">04 / 08</p>
-      <h3>Freedom to Deploy</h3>
-      <p>Users should be free to choose local, cloud, or independent infrastructure.</p>
+      <h3 data-key="h4">Freedom to Deploy</h3>
+      <p data-key="b4">Users should be free to choose local, cloud, or independent infrastructure.</p>
     </article>
 
     <article class="p" id="p5">
       <p class="num">05 / 08</p>
-      <h3>Freedom to Choose</h3>
-      <p>No single provider should control access to AI research or development.</p>
+      <h3 data-key="h5">Freedom to Choose</h3>
+      <p data-key="b5">No single provider should control access to AI research or development.</p>
     </article>
 
     <article class="p" id="p6">
       <p class="num">06 / 08</p>
-      <h3>Freedom to Understand</h3>
-      <p>Transparency, reproducibility, and independent evaluation should be encouraged.</p>
+      <h3 data-key="h6">Freedom to Understand</h3>
+      <p data-key="b6">Transparency, reproducibility, and independent evaluation should be encouraged.</p>
     </article>
 
     <article class="p" id="p7">
       <p class="num">07 / 08</p>
-      <h3>Equal Research Opportunity</h3>
-      <p>Independent researchers and small teams deserve meaningful opportunities to participate in AI research.</p>
+      <h3 data-key="h7">Equal Research Opportunity</h3>
+      <p data-key="b7">Independent researchers and small teams deserve meaningful opportunities to participate in AI research.</p>
     </article>
 
     <article class="p" id="p8">
       <p class="num">08 / 08</p>
-      <h3>Responsible Research</h3>
-      <p>Research freedom should coexist with privacy, consent, safety, intellectual property, and accountability.</p>
+      <h3 data-key="h8">Responsible Research</h3>
+      <p data-key="b8">Research freedom should coexist with privacy, consent, safety, intellectual property, and accountability.</p>
     </article>
   </main>
 
@@ -221,34 +222,53 @@
 
 <script>
   (function () {
-    // Minimal language toggle: swaps visible text on mount.
+    // Minimal language toggle: swaps visible text via data-key attributes.
     var doc = document.documentElement;
-    var root = document.querySelector('.page');
     var English = {
       title: 'Principles',
       nav: 'Read the Manifesto',
-      footer: 'We oppose unnecessary barriers to independent AI research and the concentration of research capabilities in a handful of institutions.<br>Research freedom does not require unrestricted access to another party\'s private resources.'
+      h1: 'Freedom to Research', b1: 'Everyone should be free to study AI architectures, algorithms, data, and learning methods.',
+      h2: 'Freedom to Train', b2: 'Individuals and organizations should be free to train, fine-tune, and evaluate their own models.',
+      h3: 'Freedom to Modify', b3: 'Researchers should be free to adapt models and software they are authorized to modify.',
+      h4: 'Freedom to Deploy', b4: 'Users should be free to choose local, cloud, or independent infrastructure.',
+      h5: 'Freedom to Choose', b5: 'No single provider should control access to AI research or development.',
+      h6: 'Freedom to Understand', b6: 'Transparency, reproducibility, and independent evaluation should be encouraged.',
+      h7: 'Equal Research Opportunity', b7: 'Independent researchers and small teams deserve meaningful opportunities to participate in AI research.',
+      h8: 'Responsible Research', b8: 'Research freedom should coexist with privacy, consent, safety, intellectual property, and accountability.'
     };
     var Chinese = {
       title: '原则',
       nav: '阅读宣言',
-      footer: '我们反对对独立人工智能研究设置不必要的障碍，反对研究能力过度集中于少数机构。<br>研究自由并不意味着有权无限制地使用他人的私有资源。'
+      h1: '研究自由', b1: '每个人都应有自由研究人工智能架构、算法、数据与学习方法的机会。',
+      h2: '训练自由', b2: '个人和组织应有自主训练、微调和评估模型的自由。',
+      h3: '修改自由', b3: '研究者应有自由修改其获得合法授权的模型与软件的权利。',
+      h4: '部署自由', b4: '用户应有自由选择本地、云端或独立基础设施的权利。',
+      h5: '选择自由', b5: '人工智能研究与开发不应由单一供应商垄断。',
+      h6: '理解自由', b6: '鼓励技术透明、研究可复现与独立评估。',
+      h7: '平等研究机会', b7: '独立研究者与小型团队应拥有切实参与人工智能研究的机会。',
+      h8: '负责任的研究', b8: '研究自由应与隐私、知情同意、安全、知识产权及责任并存。'
     };
     var current = 'English';
+    var content = English; // fallback until toggle runs
     function setLang(lang) {
       current = lang;
+      content = lang === 'English' ? English : Chinese;
       doc.lang = lang === 'English' ? 'en' : 'zh-Hans';
+      // Persist choice so refresh restores the selected language.
+      try { localStorage.setItem('ai-freedom-lang', lang); } catch (e) {}
       document.getElementById('langFlag').textContent = lang === 'English' ? '\uD83C\uDDFA\uD83C\uDDF8' : '\uD83C\uDDF3\uD83C\uDDF2';
       document.getElementById('langLabel').textContent = lang === 'English' ? 'English' : '简体中文';
-      document.getElementById('manifesto-title').textContent = lang === 'English' ? English.title : Chinese.title;
       document.getElementById('nav-Read').setAttribute('aria-label', lang === 'English' ? 'Read the manifest (English)' : '阅读宣言（简体中文）');
       document.getElementById('nav-Read').textContent = lang === 'English' ? English.nav : Chinese.nav;
-      document.getElementById('manifesto-footer-text').innerHTML = lang === 'English' ? English.footer : Chinese.footer;
+      document.getElementById('manifesto-title').textContent = content.title;
+      Array.prototype.forEach.call(document.querySelectorAll('[data-key]'), function (el) {
+        el.textContent = content[el.getAttribute('data-key')];
+      });
     }
     document.getElementById('langToggle').addEventListener('click', function () {
       setLang(current === 'English' ? 'Chinese' : 'English');
     });
-    // Restore from localStorage if present.
+    // Restore from localStorage if present, else default English.
     var saved = (function () {
       try { return localStorage.getItem('ai-freedom-lang'); } catch (e) { return null; }
     })();
