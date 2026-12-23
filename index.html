@@ -97,7 +97,6 @@
   }
   .lang:hover { background: var(--ink); color: var(--paper); }
   .lang .lang-text { margin-right: .5rem; }
-  .lang .flag { margin-right: .5rem; }
 
   /* Principles */
   h2 {
@@ -139,7 +138,6 @@
         <div>
           <a href="#principles" id="nav-Read" aria-label="Read the manifest (English)">Read the Manifesto</a>
           <button class="lang" id="langToggle" type="button" data-lang aria-label="Switch language">
-            <span class="flag" id="langFlag">🇺🇸</span>
             <span class="lang-text" id="langLabel">English</span>
           </button>
         </div>
@@ -256,7 +254,6 @@
       doc.lang = lang === 'English' ? 'en' : 'zh-Hans';
       // Persist choice so refresh restores the selected language.
       try { localStorage.setItem('ai-freedom-lang', lang); } catch (e) {}
-      document.getElementById('langFlag').textContent = lang === 'English' ? '\uD83C\uDDFA\uD83C\uDDF8' : '\uD83C\uDDF3\uD83C\uDDF2';
       document.getElementById('langLabel').textContent = lang === 'English' ? 'English' : '简体中文';
       document.getElementById('nav-Read').setAttribute('aria-label', lang === 'English' ? 'Read the manifest (English)' : '阅读宣言（简体中文）');
       document.getElementById('nav-Read').textContent = lang === 'English' ? English.nav : Chinese.nav;
